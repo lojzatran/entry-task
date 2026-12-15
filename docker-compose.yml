@@ -1,0 +1,39 @@
+name: zentask
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: zentask
+      POSTGRES_PASSWORD: zentask
+      POSTGRES_DB: zentask
+    ports:
+      # Bound to localhost on an uncommon port, for backend tests and local development.
+      - '127.0.0.1:55432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U zentask -d zentask']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./backend
+    environment:
+      PORT: 8000
+      DATABASE_URL: postgres://zentask:zentask@db:5432/zentask
+      # Development defaults so a clean clone starts without a .env file.
+      SESSION_SECRET: local-development-secret-not-for-production
+      COOKIE_SECURE: 'false'
+      TODO_KEY_PREFIX: ZEN
+      TODO_KEY_DIGITS: 5
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
