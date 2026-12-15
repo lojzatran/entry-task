@@ -3,7 +3,7 @@ import {defineConfig} from 'vitest/config';
 export default defineConfig({
   test: {
     globals: true,
-    // Decorator metadata needs the polyfill that Nest normally imports itself.
+    // Decorator metadata (TypeORM entities, Nest DI) needs the polyfill Nest normally imports.
     setupFiles: ['reflect-metadata'],
     include: ['src/**/*.spec.ts', 'test/**/*.e2e-spec.ts'],
     // e2e tests share one database, so test files run one after another.
