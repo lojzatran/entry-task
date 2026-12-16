@@ -1,11 +1,46 @@
 /**
  * GlobalStyle
  *
- * Plain CSS reset and base styles, rendered once as a <style> element.
+ * Design tokens as CSS custom properties, plus a plain CSS reset and base styles, rendered once
+ * as a <style> element. Components read the tokens with var(--…) in their CSS Modules.
  */
-import {colors, fontFamily} from './theme/tokens';
+import {colors, fontFamily, fontSizes, fontWeights, radii} from './theme/tokens';
+
+const kebabCase = (name: string) => name.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`);
+
+/** Named as in the prototype, e.g. colors.fill.brandHover is --fill-brand-hover. */
+const colorVariables = Object.entries(colors).flatMap(([group, values]) =>
+  Object.entries(values).map(([name, value]): [string, string] => [
+    `${group}-${kebabCase(name)}`,
+    value,
+  ])
+);
+
+const variables: [string, string | number][] = [
+  ...colorVariables,
+  ['fs-h1', fontSizes.heading[1]],
+  ['fs-h2', fontSizes.heading[2]],
+  ['fs-h3', fontSizes.heading[3]],
+  ['fs-base', fontSizes.text.base],
+  ['fs-small', fontSizes.text.small],
+  ['fw-h1', fontWeights.heading[1]],
+  ['fw-h2', fontWeights.heading[2]],
+  ['fw-h3', fontWeights.heading[3]],
+  ['fw-base', fontWeights.text.base],
+  ['fw-alt', fontWeights.text.alternative],
+  ['radius-button', radii.button],
+  ['font', fontFamily],
+];
 
 const css = `
+  :root {
+    ${variables.map(([name, value]) => `--${name}: ${value};`).join('\n    ')}
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   html, body, div, span, applet, object, iframe,
    h1, h2, h3, h4, h5, h6, p, blockquote, pre,
    a, abbr, acronym, address, big, cite, code,
@@ -25,8 +60,6 @@ const css = `
      font-size: 100%;
      font: inherit;
      vertical-align: baseline;
-     background-color: ${colors.fill.gray};
-     color: ${colors.text.primary};
    }
    html, body, #root{
     height: 100%;
@@ -56,13 +89,16 @@ const css = `
      border-spacing: 0;
    }
 
+   /* Form controls do not inherit the page font by default. */
+   button, input, textarea {
+     font: inherit;
+     color: inherit;
+   }
+
    body {
-     line-height: 1;
-     margin: 0;
-     padding: 0;
-     font-family: ${fontFamily};
-     font-size: 16px;
-     height: 100%;
+     background-color: var(--fill-gray);
+     color: var(--text-primary);
+     font: var(--fw-base) var(--fs-base) / 1.5 var(--font);
    }
  `;
 
