@@ -1,0 +1,372 @@
+openapi: 3.0.0
+paths:
+  /api/auth/register:
+    post:
+      operationId: AuthController_register
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  minLength: 3
+                  maxLength: 32
+                  pattern: ^[A-Za-z0-9._-]+$
+                password:
+                  type: string
+                  minLength: 8
+                  maxLength: 128
+              required:
+                - username
+                - password
+      responses:
+        '201':
+          description: Registered and signed in.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid username or password.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '409':
+          description: The username is taken.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+      tags:
+        - Auth
+  /api/auth/login:
+    post:
+      operationId: AuthController_login
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  minLength: 1
+                  maxLength: 64
+                password:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+              required:
+                - username
+                - password
+      responses:
+        '200':
+          description: Signed in.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: The body is malformed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '401':
+          description: Wrong username or password.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+      tags:
+        - Auth
+  /api/auth/logout:
+    post:
+      operationId: AuthController_logout
+      parameters: []
+      responses:
+        '204':
+          description: Signed out.
+      tags:
+        - Auth
+  /api/auth/me:
+    get:
+      operationId: AuthController_me
+      parameters: []
+      responses:
+        '200':
+          description: The signed-in user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Not signed in.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+      security:
+        - cookie: []
+      tags:
+        - Auth
+  /api/todos:
+    get:
+      operationId: TodosController_list
+      parameters: []
+      responses:
+        '200':
+          description: Todos of the signed-in user, ordered by key.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Todo'
+        '401':
+          description: Not signed in.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+      security:
+        - cookie: []
+      tags:
+        - Todos
+    post:
+      operationId: TodosController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  minLength: 1
+                  maxLength: 255
+                description:
+                  nullable: true
+                  type: string
+                  maxLength: 5000
+              required:
+                - title
+      responses:
+        '201':
+          description: The new todo with its key.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          description: Invalid title or description.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '401':
+          description: Not signed in.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+      security:
+        - cookie: []
+      tags:
+        - Todos
+  /api/todos/{key}:
+    get:
+      operationId: TodosController_findOne
+      parameters:
+        - name: key
+          required: true
+          in: path
+          schema:
+            example: ZEN00001
+            type: string
+      responses:
+        '200':
+          description: The todo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '401':
+          description: Not signed in.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '404':
+          description: No todo of the signed-in user has this key.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+      security:
+        - cookie: []
+      tags:
+        - Todos
+    patch:
+      operationId: TodosController_update
+      parameters:
+        - name: key
+          required: true
+          in: path
+          schema:
+            example: ZEN00001
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  minLength: 1
+                  maxLength: 255
+                description:
+                  nullable: true
+                  type: string
+                  maxLength: 5000
+                completed:
+                  type: boolean
+              minProperties: 1
+      responses:
+        '200':
+          description: The changed todo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          description: Invalid changes, or none.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '401':
+          description: Not signed in.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '404':
+          description: No todo of the signed-in user has this key.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+      security:
+        - cookie: []
+      tags:
+        - Todos
+    delete:
+      operationId: TodosController_remove
+      parameters:
+        - name: key
+          required: true
+          in: path
+          schema:
+            example: ZEN00001
+            type: string
+      responses:
+        '204':
+          description: Deleted, or there was no such todo.
+        '401':
+          description: Not signed in.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+      security:
+        - cookie: []
+      tags:
+        - Todos
+info:
+  title: Zentask API
+  description: Todos of the signed-in user. Sign in with /api/auth/login or /api/auth/register; the session lives in an HttpOnly cookie. Errors are RFC 9457 problem details.
+  version: 1.0.0
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    cookie:
+      type: apiKey
+      in: cookie
+      name: __Host-sid
+  schemas:
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        violations:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+            required:
+              - message
+            additionalProperties: false
+      required:
+        - type
+        - title
+        - status
+      additionalProperties: false
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        username:
+          type: string
+      required:
+        - id
+        - username
+      additionalProperties: false
+    Todo:
+      type: object
+      properties:
+        key:
+          type: string
+          example: ZEN00001
+        title:
+          type: string
+        description:
+          nullable: true
+          type: string
+        completed:
+          type: boolean
+      required:
+        - key
+        - title
+        - description
+        - completed
+      additionalProperties: false
