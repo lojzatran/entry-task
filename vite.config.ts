@@ -9,6 +9,14 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    // Same origin for the browser, so the session cookie needs no CORS. The object form on
+    // purpose: Vite's string shorthand turns on changeOrigin, which rewrites Host, and the backend
+    // refuses sign-in when Origin does not match Host.
+    proxy: {
+      '/api': {target: 'http://localhost:8000'},
+    },
+  },
   build: {
     outDir: 'build',
   },
