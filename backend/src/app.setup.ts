@@ -13,7 +13,8 @@ export function configureApp(app: INestApplication): void {
     })
   );
   app.useGlobalFilters(new ProblemDetailsFilter());
-  // Built on the first request, once all routes are registered. Also serves /api/doc-json.
+  // Serves Swagger UI at /api/doc and the document at /api/doc-json. The document is built
+  // on the first request, so startup does not pay for it.
   SwaggerModule.setup('api/doc', app, () => buildOpenApiDocument(app));
   app.enableShutdownHooks();
 }
