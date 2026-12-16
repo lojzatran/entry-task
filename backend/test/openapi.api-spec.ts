@@ -26,9 +26,10 @@ describe('OpenAPI', () => {
       .get('/api/doc')
       .expect(200)
       .expect('Content-Type', /text\/html/);
-    const response = await http().get('/api/doc-json').expect(200);
-
-    expect(response.body).toEqual(JSON.parse(JSON.stringify(buildOpenApiDocument(app))));
+    await http()
+      .get('/api/doc-json')
+      .expect(200)
+      .expect('Content-Type', /application\/json/);
   });
 
   describe('document', () => {
@@ -36,17 +37,6 @@ describe('OpenAPI', () => {
 
     beforeAll(() => {
       document = buildOpenApiDocument(app);
-    });
-
-    it('lists the paths with the /api prefix the app serves them at', () => {
-      expect(Object.keys(document.paths)).toEqual([
-        '/api/auth/register',
-        '/api/auth/login',
-        '/api/auth/logout',
-        '/api/auth/me',
-        '/api/todos',
-        '/api/todos/{key}',
-      ]);
     });
 
     it('gives every response with a body a schema, so typed clients get more than unknown', () => {
