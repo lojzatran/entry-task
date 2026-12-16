@@ -15,7 +15,8 @@
     "eslint": "eslint --cache --fix -c ./.eslintrc.json .",
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "lint": "eslint -c ./.eslintrc.json .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "api:types": "openapi-typescript backend/openapi.yaml -o src/api/schema.ts && prettier --write src/api/schema.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
@@ -65,6 +66,7 @@
     "identity-obj-proxy": "^3.0.0",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.6.2",
     "typescript": "^5.9.3",
     "vite": "^6.4.1"
