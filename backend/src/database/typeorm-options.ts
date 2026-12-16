@@ -1,8 +1,7 @@
 import type {DataSourceOptions} from 'typeorm';
 import {Todo} from '../todos/todo.entity.js';
 import {User} from '../users/user.entity.js';
-import {InitialSchema1797345392979} from './migrations/1797345392979-InitialSchema.js';
-import {CreateSessionTable1797345392980} from './migrations/1797345392980-CreateSessionTable.js';
+import {InitialSchema1797369877425} from './migrations/1797369877425-InitialSchema.js';
 
 /**
  * Shared by the Nest app and the TypeORM CLI. Migrations are listed as classes, not globbed,
@@ -13,7 +12,7 @@ export function typeOrmOptions(databaseUrl: string): DataSourceOptions {
     type: 'postgres',
     url: databaseUrl,
     entities: [User, Todo],
-    migrations: [InitialSchema1797345392979, CreateSessionTable1797345392980],
+    migrations: [InitialSchema1797369877425],
     migrationsRun: true,
     synchronize: false,
   };

@@ -1,14 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  JoinColumn,
-  ManyToOne,
-  PrimaryColumn,
-  Unique,
-  UpdateDateColumn,
-} from 'typeorm';
+import {Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, Unique} from 'typeorm';
 import {User} from '../users/user.entity.js';
 
 @Entity({name: 'todos'})
@@ -31,15 +22,9 @@ export class Todo {
   @Column({type: 'varchar', length: 255})
   title: string;
 
-  @Column({type: 'text', nullable: true})
+  @Column({type: 'varchar', length: 5000, nullable: true})
   description: string | null;
 
   @Column({type: 'boolean', default: false})
   completed: boolean;
-
-  @CreateDateColumn({name: 'created_at', type: 'timestamptz'})
-  createdAt: Date;
-
-  @UpdateDateColumn({name: 'updated_at', type: 'timestamptz'})
-  updatedAt: Date;
 }
