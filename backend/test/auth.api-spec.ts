@@ -2,6 +2,7 @@ import type {INestApplication} from '@nestjs/common';
 import request from 'supertest';
 import type {App} from 'supertest/types.js';
 import {DataSource} from 'typeorm';
+import {sessionCookie, setCookie} from './support/session.js';
 import {createTestApp, resetDatabase} from './support/test-app.js';
 
 const credentials = {username: 'anette', password: 'correct-horse'};
@@ -22,12 +23,6 @@ describe('auth', () => {
   });
 
   const http = () => request(app.getHttpServer());
-  const setCookie = (response: request.Response) =>
-    ([] as string[])
-      .concat(response.headers['set-cookie'] ?? [])
-      .find((cookie) => cookie.startsWith('__Host-sid='));
-  /** `name=value` to send back; supertest's agent would not send a Secure cookie over http. */
-  const sessionCookie = (response: request.Response) => setCookie(response)!.split(';')[0]!;
   const sessionCount = async () =>
     Number((await app.get(DataSource).query('SELECT count(*) FROM sessions'))[0].count);
 

@@ -4,8 +4,11 @@ import {z} from 'zod';
 const environmentSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(8000),
   DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//, 'must be a postgres:// URL'),
-  TODO_KEY_PREFIX: z.string().regex(/^[A-Z]{1,10}$/, 'must be 1-10 uppercase letters'),
-  TODO_KEY_DIGITS: z.coerce.number().int().min(1).max(12),
+  TODO_KEY_PREFIX: z
+    .string()
+    .regex(/^[A-Z]{1,10}$/, 'must be 1-10 uppercase letters')
+    .default('ZEN'),
+  TODO_KEY_DIGITS: z.coerce.number().int().min(1).max(12).default(5),
 });
 
 /** Typed application configuration; also the DI token it is injected by. */
