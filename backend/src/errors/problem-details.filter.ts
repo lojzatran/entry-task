@@ -2,16 +2,8 @@ import {ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger} from '@nes
 import type {Response} from 'express';
 import {STATUS_CODES} from 'node:http';
 import {KeySpaceExhaustedError} from '../todos/todo-key.js';
-import {RequestValidationError, type Violation} from './request-validation.error.js';
-
-/** RFC 9457 (formerly 7807) problem details body. */
-export interface ProblemDetails {
-  type: string;
-  title: string;
-  status: number;
-  detail?: string;
-  violations?: Violation[];
-}
+import type {ProblemDetails} from './problem-details.schema.js';
+import {RequestValidationError} from './request-validation.error.js';
 
 /** The single place where errors become HTTP responses, always as application/problem+json. */
 @Catch()
