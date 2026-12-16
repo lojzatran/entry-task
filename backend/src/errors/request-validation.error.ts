@@ -1,10 +1,5 @@
 import type {StandardSchemaV1} from '@standard-schema/spec';
-
-export interface Violation {
-  /** Dot path of the invalid field, e.g. `title`; absent when the whole body is invalid. */
-  field?: string;
-  message: string;
-}
+import type {Violation} from './problem-details.schema.js';
 
 /** Thrown by the global validation pipe when a request does not match its schema. */
 export class RequestValidationError extends Error {
