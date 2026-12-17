@@ -6,6 +6,8 @@ import {buildOpenApiDocument} from './openapi/openapi.js';
 
 /** HTTP setup shared by main.ts and the tests, so tests exercise the real app. */
 export function configureApp(app: INestApplication): void {
+  // Refuses state-changing requests from other origins with 403.
+  app.enableCsrfProtection();
   app.setGlobalPrefix('api');
   app.useGlobalPipes(
     new StandardSchemaValidationPipe({
