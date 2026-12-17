@@ -1,0 +1,32 @@
+.description,
+.noDescription {
+  margin-bottom: 24px;
+  font-size: var(--fs-small);
+}
+
+/* In full length, with the line breaks it was written with. */
+.description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.noDescription {
+  color: var(--text-tertiary);
+}
+
+.error {
+  margin-bottom: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .button {
+    width: 100%;
+  }
+}

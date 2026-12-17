@@ -32,7 +32,12 @@
   "todo.toggle": "Complete {{title}}",
   "todo.actions": "More actions for {{title}}",
   "todo.complete": "Complete",
+  "todo.markCompleted": "Mark as completed",
   "todo.markIncomplete": "Mark as incomplete",
   "todo.edit": "Edit",
-  "todo.delete": "Delete"
+  "todo.delete": "Delete",
+  "todoHeading.back": "Back to tasks",
+  "todoDetail.noDescription": "No description.",
+  "todoNotFound.heading": "Task not found",
+  "todoNotFound.text": "It may have been deleted, or the link is wrong."
 }

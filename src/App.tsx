@@ -6,6 +6,7 @@ import {GuestOnly} from './layout/GuestOnly';
 import {RequireAuth} from './layout/RequireAuth';
 import {LoginPage} from './pages/auth/LoginPage';
 import {RegisterPage} from './pages/auth/RegisterPage';
+import {TodoDetailPage} from './pages/todos/TodoDetailPage';
 import {TodoListPage} from './pages/todos/TodoListPage';
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
         </Route>
         <Route element={<RequireAuth />}>
           <Route path="/" element={<TodoListPage />} />
+          <Route path="/todos/:key" element={<TodoDetailPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
