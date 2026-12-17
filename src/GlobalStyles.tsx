@@ -23,6 +23,7 @@ const variables: [string, string | number][] = [
   ['fs-h3', fontSizes.heading[3]],
   ['fs-base', fontSizes.text.base],
   ['fs-small', fontSizes.text.small],
+  ['fs-caption', fontSizes.text.caption],
   ['fw-h1', fontWeights.heading[1]],
   ['fw-h2', fontWeights.heading[2]],
   ['fw-h3', fontWeights.heading[3]],

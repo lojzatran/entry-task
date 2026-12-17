@@ -1,0 +1,52 @@
+.label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--fs-caption);
+}
+
+.required {
+  color: var(--text-danger);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-gray);
+  border-radius: 4px;
+  background: var(--fill-white);
+}
+
+/* The box shows focus for the whole field, the control itself has no outline. */
+.box:focus-within {
+  border-color: var(--border-brand);
+}
+
+.invalid .box {
+  border-color: var(--border-danger);
+}
+
+.control {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: var(--fs-small);
+  color: var(--text-primary);
+}
+
+textarea.control {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.error {
+  margin-top: 4px;
+  font-size: var(--fs-caption);
+  color: var(--text-danger);
+}
+
+.reveal {
+  margin-right: 8px;
+}

@@ -1,0 +1,10 @@
+/* The prototype's banner (brand color at 10 %), in the danger color. */
+.alert {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--border-danger) 10%, transparent);
+  font-size: var(--fs-caption);
+  text-align: center;
+  color: var(--text-danger);
+  overflow-wrap: anywhere;
+}

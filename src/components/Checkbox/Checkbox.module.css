@@ -1,0 +1,51 @@
+.label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-alt);
+  cursor: pointer;
+}
+
+/* The input and the check mark share one grid cell. */
+.box {
+  display: inline-grid;
+  flex: none;
+}
+
+.input,
+.check {
+  grid-area: 1 / 1;
+}
+
+.input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--border-gray);
+  border-radius: 50%;
+  background: var(--fill-white);
+  appearance: none;
+  cursor: pointer;
+}
+
+.input:checked {
+  border-color: var(--fill-brand);
+  background: var(--fill-brand);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.check {
+  place-self: center;
+  color: var(--text-white);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.input:checked + .check {
+  visibility: visible;
+}

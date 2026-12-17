@@ -1,0 +1,47 @@
+.status {
+  display: inline-flex;
+}
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Sized by the text around it, e.g. inside a Button. */
+.small {
+  width: 1em;
+  height: 1em;
+}
+
+.large {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+  color: var(--fill-brand);
+}
+
+/* Visually hidden, still read by screen readers. */
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

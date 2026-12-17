@@ -1,5 +1,7 @@
 {
   "app.title": "Zentask",
   "app.description": "Zentask — full-stack entry task.",
-  "welcome.message": "Welcome to Zentask"
+  "welcome.message": "Welcome to Zentask",
+  "passwordField.show": "Show password",
+  "passwordField.hide": "Hide password"
 }

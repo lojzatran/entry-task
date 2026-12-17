@@ -1,0 +1,30 @@
+.button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+}
+
+.plain {
+  padding: 4px;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-secondary);
+}
+
+.plain:hover {
+  background: var(--fill-gray);
+}
+
+.filled {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--fill-gray);
+  color: var(--text-primary);
+}
+
+.filled:hover {
+  background: var(--fill-gray-hover);
+}

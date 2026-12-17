@@ -1,0 +1,39 @@
+.root {
+  position: relative;
+  flex: none;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  min-width: 150px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--fill-white);
+  box-shadow: 0 4px 16px rgba(0, 17, 65, 0.18);
+}
+
+.item {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Focus moves with the arrow keys, so the focused item is highlighted like a hovered one. */
+.item:hover,
+.item:focus {
+  outline: 0;
+  background: var(--fill-gray);
+}
+
+.danger {
+  color: var(--text-danger);
+}

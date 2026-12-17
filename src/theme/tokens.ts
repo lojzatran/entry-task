@@ -30,7 +30,7 @@ export const fontFamily =
 
 export const fontSizes = {
   heading: {1: '28px', 2: '24px', 3: '20px'},
-  text: {base: '16px', small: '14px'},
+  text: {base: '16px', small: '14px', caption: '12px'},
 } as const;
 
 export const fontWeights = {

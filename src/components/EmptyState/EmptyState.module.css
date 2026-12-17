@@ -1,0 +1,20 @@
+.empty {
+  padding: 8px 0 16px;
+  text-align: center;
+}
+
+.image {
+  display: block;
+  margin: 0 auto;
+}
+
+.title {
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-h1);
+}
+
+.text {
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+}
