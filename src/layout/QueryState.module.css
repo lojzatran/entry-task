@@ -1,0 +1,7 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  padding: 24px 0;
+}

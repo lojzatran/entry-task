@@ -1,0 +1,6 @@
+.key {
+  flex: none;
+  margin-left: 8px;
+  font: 11px var(--mono);
+  color: var(--text-tertiary);
+}

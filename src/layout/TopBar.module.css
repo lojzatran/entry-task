@@ -1,0 +1,33 @@
+.top {
+  padding: 24px 0;
+}
+
+.bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home {
+  flex: none;
+}
+
+.user {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-alt);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error {
+  margin-top: 16px;
+}

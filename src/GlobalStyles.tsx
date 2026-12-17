@@ -4,7 +4,7 @@
  * Design tokens as CSS custom properties, plus a plain CSS reset and base styles, rendered once
  * as a <style> element. Components read the tokens with var(--…) in their CSS Modules.
  */
-import {colors, fontFamily, fontSizes, fontWeights, radii} from './theme/tokens';
+import {colors, fontFamily, fontSizes, fontWeights, monoFontFamily, radii} from './theme/tokens';
 
 const kebabCase = (name: string) => name.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`);
 
@@ -31,6 +31,7 @@ const variables: [string, string | number][] = [
   ['fw-alt', fontWeights.text.alternative],
   ['radius-button', radii.button],
   ['font', fontFamily],
+  ['mono', monoFontFamily],
 ];
 
 const css = `
@@ -100,6 +101,14 @@ const css = `
      background-color: var(--fill-gray);
      color: var(--text-primary);
      font: var(--fw-base) var(--fs-base) / 1.5 var(--font);
+   }
+
+   /* Every page has one h1, styled the same, as in the prototype. */
+   h1 {
+     min-width: 0;
+     font-size: var(--fs-h3);
+     font-weight: var(--fw-h1);
+     overflow-wrap: anywhere;
    }
  `;
 

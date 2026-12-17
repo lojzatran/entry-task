@@ -1,0 +1,23 @@
+.head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.date {
+  font-size: var(--fs-small);
+  color: var(--text-tertiary);
+}
+
+.section {
+  margin-top: 24px;
+}
+
+.sectionHeading {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fill-gray-hover);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-h2);
+}

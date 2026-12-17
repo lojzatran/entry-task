@@ -1,0 +1,45 @@
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+}
+
+/* The check lines up with the first line of the title. */
+.item > :first-child {
+  margin-top: 2px;
+}
+
+.body {
+  display: block;
+  color: inherit;
+}
+
+.title {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-alt);
+  overflow-wrap: anywhere;
+}
+
+.completed .title {
+  color: var(--text-tertiary);
+}
+
+/* The list shows two lines; the detail shows the description in full. */
+.description {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: var(--fs-caption);
+  color: var(--text-tertiary);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.error {
+  grid-column: 1 / -1;
+}

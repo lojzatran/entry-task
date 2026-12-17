@@ -1,12 +1,18 @@
 import {Helmet} from 'react-helmet-async';
 import {useTranslation} from 'react-i18next';
-import {Welcome} from './pages/Welcome';
+import {Navigate, Route, Routes} from 'react-router';
+import styles from './App.module.css';
+import {GuestOnly} from './layout/GuestOnly';
+import {RequireAuth} from './layout/RequireAuth';
+import {LoginPage} from './pages/auth/LoginPage';
+import {RegisterPage} from './pages/auth/RegisterPage';
+import {TodoListPage} from './pages/todos/TodoListPage';
 
 function App() {
   const {i18n, t} = useTranslation();
 
   return (
-    <>
+    <div className={styles.wrap}>
       <Helmet
         titleTemplate={`%s - ${t('app.title')}`}
         defaultTitle={t('app.title')}
@@ -15,11 +21,17 @@ function App() {
         <meta name="description" content={t('app.description')} />
       </Helmet>
 
-      {/*
-       * start from here
-       */}
-      <Welcome />
-    </>
+      <Routes>
+        <Route element={<GuestOnly />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
+        <Route element={<RequireAuth />}>
+          <Route path="/" element={<TodoListPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </div>
   );
 }
 
