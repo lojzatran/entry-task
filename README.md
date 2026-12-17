@@ -1,3 +1,108 @@
+# Zentask
+
+A full-stack todo app: a NestJS REST API with PostgreSQL in `backend/`, and the React frontend
+in the repository root. The assignment brief is kept as it was given, [below](#the-assignment).
+
+## Running it
+
+You need Docker with Compose and Node.js 24.
+
+```sh
+docker compose up   # PostgreSQL 17 and the backend on http://localhost:8000
+
+# then, in a second terminal:
+npm install
+npm start           # the frontend on http://localhost:5173
+```
+
+The backend runs its database migrations when it starts. All settings are in
+`docker-compose.yml`, so a clean clone needs no `.env` file. The frontend calls `/api`, which
+the Vite dev server proxies to the backend, so the browser sees a single origin and the session
+cookie needs no CORS.
+
+## OpenAPI schema
+
+- The schema: [`backend/openapi.yaml`](./backend/openapi.yaml)
+- Swagger UI of the running backend: http://localhost:8000/api/doc (the JSON is at
+  http://localhost:8000/api/doc-json)
+
+All endpoints are under `/api`: `auth/register`, `auth/login`, `auth/logout`, `auth/me` and
+`todos` with `todos/{key}`. Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)
+problem details (`application/problem+json`); a validation error lists the invalid fields.
+
+## Configuration
+
+The backend reads these environment variables, set in `docker-compose.yml`. An invalid value
+stops it at startup, with a message naming the variable.
+
+| Variable          | Default | Meaning                                          |
+| ----------------- | ------- | ------------------------------------------------ |
+| `TODO_KEY_PREFIX` | `ZEN`   | Prefix of todo keys, 1 to 10 uppercase letters   |
+| `TODO_KEY_DIGITS` | `5`     | Number of digits in a todo key, 1 to 12          |
+| `DATABASE_URL`    | none    | `postgres://` URL of the database                |
+| `PORT`            | `8000`  | Port the backend listens on inside its container |
+
+Keys that already exist keep the format they were created with. When a user's keys run out
+of digits (the 100,000th todo with 5 digits), creating a todo fails with a 500 error instead of
+making the key longer.
+
+## Tests and checks
+
+Frontend, in the repository root:
+
+```sh
+npm run lint && npm run format:check && npm run typecheck && npm test
+```
+
+Backend, in `backend/`. The tests run against the `zentask_test` database of the Compose
+PostgreSQL on `127.0.0.1:55432`, so start it first (`docker compose up db` is enough), or point
+`TEST_DATABASE_URL` at another database.
+
+```sh
+cd backend
+npm install
+npm run lint && npm run format:check && npm run typecheck && npm test
+```
+
+## Regenerating the schema and the frontend types
+
+The OpenAPI schema is generated from the backend code, and the frontend's API types
+(`src/api/schema.ts`) from the schema. After changing the API:
+
+```sh
+cd backend && npm run openapi:export   # writes backend/openapi.yaml
+cd .. && npm run api:types             # writes src/api/schema.ts
+```
+
+A backend test fails when the committed `openapi.yaml` does not match the code.
+
+## Decisions
+
+The bigger ones are written up as ADRs in [`docs/adr`](./docs/adr).
+
+- **TypeScript and NestJS 12, not PHP.** I have never worked with PHP, and the assignment wants
+  code I own and can extend live. See [ADR 0001](./docs/adr/0001-typescript-and-nestjs-for-the-backend.md).
+- **TypeORM and PostgreSQL**, with committed migrations. **zod** schemas validate requests
+  through Nest's built-in Standard Schema support, and the same schemas describe the API in
+  OpenAPI.
+- **Server-side sessions** from the official `@nestjs/authentication`: the session lives in the
+  database and the browser holds only a token in an `HttpOnly`, `Secure`, `SameSite=Lax`
+  cookie (`__Host-sid`), so logout really ends the session. See
+  [ADR 0002](./docs/adr/0002-server-side-sessions.md).
+- **CSRF protection**: `SameSite=Lax`, and Nest's `app.enableCsrfProtection()`, which refuses
+  state-changing requests from other origins with 403.
+- **Todo keys** come from a per-user counter, incremented in application code inside the
+  transaction that creates the todo. A unique constraint on (user, key) guards against
+  duplicates, and deleting a todo never lowers the counter. See
+  [ADR 0003](./docs/adr/0003-todo-keys-without-a-row-lock.md).
+- **Another user's todo answers 404**, so its existence is not revealed.
+- **Frontend**: a custom component system with CSS Modules, React Query for server state, react-router 7 (version 8 is ESM-only, which the
+  scaffold's Jest cannot load), and API types generated from the OpenAPI schema.
+
+---
+
+# The assignment
+
 > Quick Overview
 > **The repository**
 > A React scaffold built on Vite with TypeScript. There is no backend
