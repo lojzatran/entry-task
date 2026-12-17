@@ -39,5 +39,13 @@
   "todoHeading.back": "Back to tasks",
   "todoDetail.noDescription": "No description.",
   "todoNotFound.heading": "Task not found",
-  "todoNotFound.text": "It may have been deleted, or the link is wrong."
+  "todoNotFound.text": "It may have been deleted, or the link is wrong.",
+  "todoForm.title": "Task name",
+  "todoForm.description": "Description (Optional)",
+  "todoForm.cancel": "Cancel",
+  "todoForm.discard": "Discard changes",
+  "todoForm.create": "Create task",
+  "todoForm.save": "Save changes",
+  "newTodo.heading": "New task",
+  "editTodo.title": "Edit {{title}}"
 }
