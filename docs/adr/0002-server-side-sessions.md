@@ -65,9 +65,11 @@ I choose server-side sessions from `@nestjs/authentication`.
   suite uses user ids that do not exist. The app has no account deletion, so in practice no
   session is left without its user.
 - The store has to delete expired sessions itself, for example whenever a new one is created.
-- The cookie is always `Secure`. Browsers should accept such cookies from `http://localhost`,
-  which has to be checked in each browser. If one drops the cookie, `secure` has to come from
-  config, and the cookie is then called `sid` instead of `__Host-sid`.
+- The cookie is always `Secure`, which browsers accept from `http://localhost`. It is called
+  `sid`, not `__Host-sid` as the package names it by default: Safari drops `__Host-` cookies on
+  `http://localhost` ([WebKit bug 232088](https://bugs.webkit.org/show_bug.cgi?id=232088)). The
+  prefix would only keep sibling subdomains from setting the cookie, which matters for no app on
+  localhost.
 - The Vite proxy must not set `changeOrigin`. Otherwise `Host` and `Origin` disagree, and sign-in
   is refused as cross-origin.
 - The application depends on `@nestjs/authentication` 1.0.0, a young package, although it is the official one.

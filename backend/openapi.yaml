@@ -306,7 +306,7 @@ components:
     cookie:
       type: apiKey
       in: cookie
-      name: __Host-sid
+      name: sid
   schemas:
     ProblemDetails:
       type: object

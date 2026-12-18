@@ -148,7 +148,7 @@ describe('auth', () => {
         .set('Cookie', sessionCookie(registered))
         .expect(204);
 
-      expect(setCookie(response)).toMatch(/^__Host-sid=; .*Max-Age=0/);
+      expect(setCookie(response)).toMatch(/^sid=; .*Max-Age=0/);
       expect(await sessionCount()).toBe(0);
       // Unlike a cleared JWT, the old cookie is now useless even if someone kept a copy.
       await http().get('/api/auth/me').set('Cookie', sessionCookie(registered)).expect(401);
