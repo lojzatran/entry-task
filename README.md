@@ -92,9 +92,10 @@ The bigger ones are written up as ADRs in [`docs/adr`](./docs/adr).
 - **CSRF protection**: `SameSite=Lax`, and Nest's `app.enableCsrfProtection()`, which refuses
   state-changing requests from other origins with 403.
 - **Todo keys** come from a per-user counter, incremented in application code inside the
-  transaction that creates the todo. A unique constraint on (user, key) guards against
-  duplicates, and deleting a todo never lowers the counter. See
-  [ADR 0003](./docs/adr/0003-todo-keys-without-a-row-lock.md).
+  transaction that creates the todo. The user's row is locked while the counter is read, so
+  todos created by one user at the same moment each get the next key. A unique constraint on
+  (user, key) guards against duplicates, and deleting a todo never lowers the counter. See
+  [ADR 0003](./docs/adr/0003-todo-keys-with-a-row-lock.md).
 - **Another user's todo answers 404**, so its existence is not revealed.
 - **Frontend**: a custom component system with CSS Modules, React Query for server state, react-router 7 (version 8 is ESM-only, which the
   scaffold's Jest cannot load), and API types generated from the OpenAPI schema.
