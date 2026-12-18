@@ -90,6 +90,20 @@ describe('todos', () => {
       expect(await create(anette, 'C')).toBe('ZEN00003');
     });
 
+    it('stay sequential and unique when one user creates many todos at once', async () => {
+      const count = 20;
+
+      const responses = await Promise.all(
+        Array.from({length: count}, (_, i) => as(anette).post('/api/todos', {title: `T${i}`}))
+      );
+
+      expect(responses.map((response) => response.status)).toEqual(Array(count).fill(201));
+      const keys = responses.map((response) => response.body.key as string).sort();
+      expect(keys).toEqual(
+        Array.from({length: count}, (_, i) => `ZEN${String(i + 1).padStart(5, '0')}`)
+      );
+    });
+
     it('fail with 500 once the digits run out, without creating anything', async () => {
       const db = app.get(DataSource);
       await db.query("UPDATE users SET todo_sequence = 99999 WHERE username = 'anette'");
