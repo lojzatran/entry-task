@@ -8,12 +8,14 @@ in the repository root. The assignment brief is kept as it was given, [below](#t
 You need Docker with Compose and Node.js 24.
 
 ```sh
-docker compose up   # PostgreSQL 17 and the backend on http://localhost:8000
-
-# then, in a second terminal:
 npm install
-npm start           # the frontend on http://localhost:5173
+npm run dev   # PostgreSQL 17, the backend on http://localhost:8000, the frontend on http://localhost:5173
 ```
+
+`npm run dev` runs `docker compose up -d --wait`, which starts the database and the backend in
+the background and waits until both are healthy, and then starts Vite. Stopping Vite leaves the
+containers running; `docker compose down` stops them. The two halves also run separately:
+`docker compose up` for the backend, `npm start` for the frontend.
 
 The backend runs its database migrations when it starts. All settings are in
 `docker-compose.yml`, so a clean clone needs no `.env` file. The frontend calls `/api`, which
@@ -26,9 +28,8 @@ cookie needs no CORS.
 - Swagger UI of the running backend: http://localhost:8000/api/doc (the JSON is at
   http://localhost:8000/api/doc-json)
 
-All endpoints are under `/api`: `auth/register`, `auth/login`, `auth/logout`, `auth/me` and
-`todos` with `todos/{key}`. Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)
-problem details (`application/problem+json`); a validation error lists the invalid fields.
+Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details
+(`application/problem+json`); a validation error lists the invalid fields.
 
 ## Configuration
 
@@ -42,9 +43,8 @@ stops it at startup, with a message naming the variable.
 | `DATABASE_URL`    | none    | `postgres://` URL of the database                |
 | `PORT`            | `8000`  | Port the backend listens on inside its container |
 
-Keys that already exist keep the format they were created with. When a user's keys run out
-of digits (the 100,000th todo with 5 digits), creating a todo fails with a 500 error instead of
-making the key longer.
+Todo keys that already exist keep the format they were created with. When a user's keys run out of
+digits, creating a todo fails (see [Known limitations](#known-limitations)).
 
 ## Tests and checks
 
@@ -97,8 +97,18 @@ The bigger ones are written up as ADRs in [`docs/adr`](./docs/adr).
   (user, key) guards against duplicates, and deleting a todo never lowers the counter. See
   [ADR 0003](./docs/adr/0003-todo-keys-with-a-row-lock.md).
 - **Another user's todo answers 404**, so its existence is not revealed.
-- **Frontend**: a custom component system with CSS Modules, React Query for server state, react-router 7 (version 8 is ESM-only, which the
-  scaffold's Jest cannot load), and API types generated from the OpenAPI schema.
+- **Frontend**: a custom component system with CSS Modules, React Query for server state,
+  react-router 7 (version 8 is ESM-only, which the scaffold's Jest cannot load), and API types
+  generated from the OpenAPI schema.
+
+## Known limitations
+
+- **Todo keys can run out.** When a user's keys run out of digits (the 100,000th todo with 5
+  digits), creating a todo fails with a 500 error instead of making the key longer.
+- **Sessions expire** after 1 day without activity, and after 7 days in any case.
+- **No account management** beyond register, login and logout: no password change or reset,
+  no account deletion.
+- **No pagination** of the todo list, and no limit on login attempts.
 
 ---
 
