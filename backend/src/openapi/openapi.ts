@@ -8,10 +8,8 @@ import {
   SwaggerModule,
 } from '@nestjs/swagger';
 import {z} from 'zod';
+import {SESSION_COOKIE} from '../auth/session-cookie.js';
 import {problemDetailsSchema} from '../errors/problem-details.schema.js';
-
-/** The default cookie name of @nestjs/authentication sessions. */
-const SESSION_COOKIE = '__Host-sid';
 
 const PROBLEM_DETAILS = 'ProblemDetails';
 

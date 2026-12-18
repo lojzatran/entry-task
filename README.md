@@ -87,7 +87,8 @@ The bigger ones are written up as ADRs in [`docs/adr`](./docs/adr).
   OpenAPI.
 - **Server-side sessions** from the official `@nestjs/authentication`: the session lives in the
   database and the browser holds only a token in an `HttpOnly`, `Secure`, `SameSite=Lax`
-  cookie (`__Host-sid`), so logout really ends the session. See
+  cookie (`sid`), so logout really ends the session. The cookie is not called `__Host-sid`, the
+  package's default, because Safari drops `__Host-` cookies on `http://localhost`. See
   [ADR 0002](./docs/adr/0002-server-side-sessions.md).
 - **CSRF protection**: `SameSite=Lax`, and Nest's `app.enableCsrfProtection()`, which refuses
   state-changing requests from other origins with 403.

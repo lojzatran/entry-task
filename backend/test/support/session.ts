@@ -6,7 +6,7 @@ import type {App} from 'supertest/types.js';
 export function setCookie(response: request.Response): string | undefined {
   return ([] as string[])
     .concat(response.headers['set-cookie'] ?? [])
-    .find((cookie) => cookie.startsWith('__Host-sid='));
+    .find((cookie) => cookie.startsWith('sid='));
 }
 
 /** `name=value` to send back; supertest's agent would not send a Secure cookie over http. */
